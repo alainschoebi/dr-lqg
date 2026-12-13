@@ -1,0 +1,8 @@
+loc:  # mean vector of the distribution
+- 0
+- 0
+cov: # covariance matrix of the distribution
+- - 1e-7
+  - 0.0
+- - 0.0
+  - 2e-3

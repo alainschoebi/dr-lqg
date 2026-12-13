@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dr-lqg-package"
+version = "0.1.0"
+description = "Python DR-LQG Package"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Alain Schoebi", email = "alain.schoebi@epfl.ch" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pytest",
+    "pre-commit",
+    "numpy",
+    "matplotlib",
+    "scipy",
+    "plotly >= 6.1.1",
+    "tqdm",
+    "sympy",
+    "imageio[ffmpeg] >= 2.21.0",  # Ensures FFmpeg support with imageio
+    "cvxpy",
+    "ruamel.yaml",
+]
+
+[tool.setuptools.packages.find]
+include = ["drlqg*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "serial",
+]

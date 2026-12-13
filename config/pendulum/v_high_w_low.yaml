@@ -1,0 +1,56 @@
+physical:
+  mass_cart: 0.076 # Mass of the cart [kg]
+  mass_pendulum: 0.014 # Mass of the pendulum [kg]
+  b_cart: 1.0 # Coefficient of friction for the cart [N/m*s]
+  l: 0.12 # Distance from the pivot to the pendulum's center of mass [m]
+  I: 0.0003 # Pendulum inertia [kg*m^2]
+  g: 9.81 # Gravitational acceleration [m/s^2]
+simulation:
+  timestep: 0.03333333333333333  # System timestep [s]
+  integration: rk4 # Integration method (euler | rk4)
+  time_horizon: .inf # Simulation time horizon [timesteps]
+observation:
+  perfect_state_information: False
+cost:
+  Q:  # State cost matrix [4, 4]
+  - - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 0.1
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.01
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+  R_u: 0.001 # Control input cost [scalar]
+disturbances:
+  v_cov:  # Process noise covariance matrix [4, 4]
+  - - 0.000002
+    - 0.0
+    - 0.0
+    - 0.0
+  - - 0.0
+    #- 13.5
+    - 0.005 # 13.5
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.00008
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 0.00004
+  w_cov: # Measurement noise covariance matrix [2, 2]
+  - - 0.000000001
+    - 0.0
+  - - 0.0
+    - 1e-3

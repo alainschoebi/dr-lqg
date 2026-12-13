@@ -1,0 +1,13 @@
+name: dr_lqg
+
+channels:
+  - defaults
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - tk
+  - pip
+  - pip:
+      - -e .
+      - -e ./libs/alain-utils
